@@ -17,6 +17,7 @@
   --badge-yellow-fg: #956400;
   --ambient: rgba(198, 176, 132, 0.08);
   --card-shadow: rgba(0, 0, 0, 0.04);
+  --heart: #d4554d;
   --serif: "Instrument Serif", "Newsreader", Georgia, serif;
   --sans: "SF Pro Display", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --mono: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
@@ -42,6 +43,7 @@
   --badge-yellow-fg: #e6c879;
   --ambient: rgba(198, 176, 132, 0.05);
   --card-shadow: rgba(0, 0, 0, 0.35);
+  --heart: #ef8b82;
   color-scheme: dark;
 }
 
@@ -433,6 +435,47 @@ h1 em {
 
 .site-footer a:hover {
   color: var(--ink);
+}
+
+.credit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.credit a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.credit a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.credit-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.heart {
+  color: var(--heart);
+}
+
+.credit-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.credit-repo svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+  stroke: none;
 }
 
 .reveal {
