@@ -10,6 +10,31 @@
     />
     <meta name="theme-color" content="#f7f6f3" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        function apply(dark) {
+          var root = document.documentElement;
+          root.dataset.theme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#0b0d0c" : "#f7f6f3");
+          var button = document.getElementById("theme-toggle");
+          if (button) button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        }
+
+        var saved = null;
+        try {
+          saved = localStorage.getItem("adulting:theme");
+        } catch (e) {}
+        apply(saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches));
+
+        window.__applyTheme = function (dark) {
+          apply(dark);
+          try {
+            localStorage.setItem("adulting:theme", dark ? "dark" : "light");
+          } catch (e) {}
+        };
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,6 +50,15 @@
       <a class="wordmark" href="./" aria-label="Adulting home">adulting<span>.</span></a>
       <nav aria-label="Primary navigation">
         <a href="#tools">Tools</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13.4 10.1A5.5 5.5 0 0 1 5.9 2.6 5.5 5.5 0 1 0 13.4 10.1Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" />
+            <path d="M8 1v1.4M8 13.6V15M1 8h1.4M13.6 8H15M3 3l1 1M12 12l1 1M13 3l-1 1M3 13l1-1" />
+          </svg>
+        </button>
         <a
           href="https://github.com/tigawanna/adulting"
           target="_blank"
@@ -179,6 +213,19 @@
     </footer>
 
     <script>
+      const themeToggle = document.getElementById("theme-toggle");
+      if (themeToggle) {
+        const syncThemeLabel = () => {
+          const dark = document.documentElement.dataset.theme === "dark";
+          themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        };
+        syncThemeLabel();
+        themeToggle.addEventListener("click", () => {
+          window.__applyTheme(document.documentElement.dataset.theme !== "dark");
+          syncThemeLabel();
+        });
+      }
+
       const items = document.querySelectorAll(".reveal");
       if (!("IntersectionObserver" in window)) {
         for (const item of items) item.classList.add("is-visible");
