@@ -16,7 +16,6 @@ import "./styles.css";
 
 const DESCRIPTION =
   "Convert any hourly rate across currencies and see Kenyan PAYE, NSSF, SHIF and housing levy deductions.";
-const SITE_URL = "https://tigawanna.github.io/adulting";
 
 function CalculatorPage() {
   const calc = useCalculator();
@@ -64,14 +63,14 @@ export default function App() {
   return (
     <>
       <div class="boot-splash" aria-hidden="true">
-        <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" />
+        <img src="/logo.svg" alt="" />
         <p>Loading your calculation</p>
       </div>
       <Title>rates-cals - Rate &amp; KRA calculator</Title>
       <Meta name="description" content={DESCRIPTION} />
       <Meta property="og:title" content="rates-cals - Rate & KRA calculator" />
       <Meta property="og:description" content={DESCRIPTION} />
-      <Meta property="og:image" content={`${SITE_URL}/og.png`} />
+      <Meta property="og:image" content="/og.png" />
       <Meta property="og:image:width" content="1200" />
       <Meta property="og:image:height" content="630" />
       <Meta property="og:type" content="website" />

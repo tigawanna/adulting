@@ -56,28 +56,20 @@ Defaults are omitted from the URL, so a fresh visit stays clean.
 pnpm --filter calc-paye-kenya dev          # http://localhost:3060
 pnpm --filter calc-paye-kenya test
 pnpm --filter calc-paye-kenya check-types
-pnpm --filter calc-paye-kenya build        # prerenders /adulting/ into dist/client
+pnpm --filter calc-paye-kenya build        # prerenders / into dist/client
 pnpm --filter calc-paye-kenya preview
 ```
 
-## Deploy (GitHub Pages)
+## Deploy (Netlify)
 
-The site is published from `apps/calc-paye-kenya/dist/client` to the project Pages site at
-**https://tigawanna.github.io/adulting/**. The Vite `base` is `/adulting/`, so assets and
-absolute URLs in the prerendered HTML are already prefixed for that path.
-
-Deployment runs automatically on pushes to `master` via
-`.github/workflows/deploy-pages.yml` (build with pnpm, upload `dist/client`, then
-`actions/deploy-pages`). The workflow needs `pages: write` and `id-token: write`
-permissions; GitHub Pages must be set to "GitHub Actions" as the source in the
-repository settings.
-
-To preview the exact production build locally:
+The site files land in `apps/calc-paye-kenya/dist/client`. Netlify's build cwd is the **repo root**, so `publish` in `netlify.toml` is that full path (not `dist/client`).
 
 ```bash
 pnpm --filter calc-paye-kenya build
-pnpm --filter calc-paye-kenya preview   # http://localhost:3060/adulting/
+netlify deploy --filter calc-paye-kenya --prod --dir=apps/calc-paye-kenya/dist/client
 ```
+
+No Nitro or Netlify adapter is required. To use a custom domain, add it under Netlify's Site configuration / Domain management; no code changes are needed.
 
 ## Assets
 
