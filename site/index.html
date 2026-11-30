@@ -221,8 +221,24 @@
         };
         syncThemeLabel();
         themeToggle.addEventListener("click", () => {
-          window.__applyTheme(document.documentElement.dataset.theme !== "dark");
-          syncThemeLabel();
+          const dark = document.documentElement.dataset.theme !== "dark";
+          let applied = false;
+          const commit = () => {
+            if (applied) return;
+            applied = true;
+            window.__applyTheme(dark);
+            syncThemeLabel();
+          };
+
+          if (typeof document.startViewTransition === "function") {
+            const transition = document.startViewTransition(commit);
+            void transition.finished.catch(() => {});
+            void transition.updateCallbackDone.catch(() => {});
+            // Background tabs can pause frames before the transition callback runs.
+            setTimeout(commit, 250);
+          } else {
+            commit();
+          }
         });
       }
 
