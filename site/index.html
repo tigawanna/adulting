@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adulting - Rates, pay and deadlines in Kenya</title>
+    <meta
+      name="description"
+      content="A small set of Kenyan tools for the unglamorous parts of adult life. Work out what your rate is really worth, then keep track of filing dates and deadlines."
+    />
+    <meta name="theme-color" content="#f7f6f3" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <header class="site-header reveal" style="--index: 0">
+      <a class="wordmark" href="./" aria-label="Adulting home">adulting<span>.</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="#tools">Tools</a>
+        <a
+          href="https://github.com/tigawanna/adulting"
+          target="_blank"
+          rel="noreferrer"
+          class="nav-external"
+          >GitHub
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5 3h8v8M13 3 3 13" />
+          </svg>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow reveal" style="--index: 0">Kenya / Practical tools</p>
+        <h1 id="hero-title" class="reveal" style="--index: 1">
+          Know your number.<br />
+          <em>Know your dates.</em>
+        </h1>
+        <p class="lede reveal" style="--index: 2">
+          A small set of tools for the unglamorous parts of adult life in Kenya. Work out
+          what your rate is really worth, then keep track of the money and dates that come
+          with it.
+        </p>
+        <blockquote class="pullquote reveal" style="--index: 3">
+          How much of it is actually yours, and how much goes to the taxman?
+        </blockquote>
+        <div class="hero-actions reveal" style="--index: 4">
+          <a class="button" href="#tools">
+            See the tools
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8l5 5 5-5" /></svg>
+          </a>
+          <a
+            class="text-link"
+            href="https://github.com/tigawanna/adulting"
+            target="_blank"
+            rel="noreferrer"
+            >Browse the code</a
+          >
+        </div>
+      </section>
+
+      <section id="tools" class="tools" aria-labelledby="tools-title">
+        <div class="section-head reveal">
+          <p class="eyebrow">The toolbox</p>
+          <h2 id="tools-title">Built for real invoices and real deadlines.</h2>
+          <p class="section-note">
+            Two tools live here today. Each one does a single job and links back to its source.
+          </p>
+        </div>
+
+        <div class="tool-grid">
+          <article class="card card-wide reveal" style="--index: 0">
+            <div class="card-top">
+              <span class="eyebrow">01 / Money</span>
+              <span class="badge badge-green">Live</span>
+            </div>
+            <h3>rates-cals</h3>
+            <p class="card-copy">
+              Turn an hourly or contract rate into what actually lands in your account. PAYE,
+              NSSF, SHIF and the housing levy, across currencies and periods, with a link you
+              can share.
+            </p>
+            <ul class="facts">
+              <li>Gross to take-home, with the deductions shown</li>
+              <li>20 currencies and live exchange rates</li>
+              <li>Salaried or contractor, hour to year</li>
+            </ul>
+            <div class="card-actions">
+              <a
+                class="button"
+                href="https://rates-calc-ke.netlify.app"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open rates-cals
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M5 3h8v8M13 3 3 13" />
+                </svg>
+              </a>
+              <a
+                class="text-link"
+                href="https://github.com/tigawanna/adulting/tree/master/apps/calc-paye-kenya"
+                target="_blank"
+                rel="noreferrer"
+                >Source</a
+              >
+            </div>
+          </article>
+
+          <article class="card reveal" style="--index: 1">
+            <div class="card-top">
+              <span class="eyebrow">02 / Time</span>
+              <span class="badge badge-yellow">In progress</span>
+            </div>
+            <h3>Calendar</h3>
+            <p class="card-copy">
+              Kenyan public holidays, KRA filing periods, school terms and deadlines in one
+              place. See what is due and when, before it becomes a penalty.
+            </p>
+            <ul class="facts">
+              <li>One continuous calendar of dates that matter</li>
+              <li>Community maintained, with sources</li>
+              <li>Not deployed yet</li>
+            </ul>
+            <div class="card-actions">
+              <a
+                class="button button-quiet"
+                href="https://github.com/tigawanna/adulting/tree/master/apps/calendar"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View source
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M5 3h8v8M13 3 3 13" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="idea" aria-labelledby="idea-title">
+        <div class="section-head reveal">
+          <p class="eyebrow">The idea</p>
+          <h2 id="idea-title">Less guesswork, fewer surprises.</h2>
+        </div>
+        <div class="split">
+          <p class="reveal" style="--index: 0">
+            <strong>Before you agree to a rate.</strong>
+            Know the take-home number, not just the figure on the invoice. See where every
+            shilling goes before you negotiate.
+          </p>
+          <p class="reveal" style="--index: 1">
+            <strong>Before a date passes.</strong>
+            Keep filing periods, school terms and public holidays in one view, so the
+            deadline finds you early rather than late.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer reveal">
+      <span>Adulting. Practical tools for Kenya.</span>
+      <a
+        href="https://github.com/tigawanna/adulting"
+        target="_blank"
+        rel="noreferrer"
+        >github.com/tigawanna/adulting</a
+      >
+    </footer>
+
+    <script>
+      const items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        for (const item of items) item.classList.add("is-visible");
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+        );
+        for (const item of items) observer.observe(item);
+      }
+    </script>
+  </body>
+</html>
