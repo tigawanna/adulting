@@ -6,6 +6,8 @@ import { prerender } from "prerender-crawler/vite";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  // GitHub Pages project site: https://tigawanna.github.io/adulting/
+  base: "/adulting/",
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },

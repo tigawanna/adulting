@@ -138,7 +138,7 @@ export function resolveKraConfig({
   };
 
   if (!isValidConfig(merged)) {
-    console.warn("[calcpayekenya] Ignoring invalid KRA overrides; using the shipped JSON values.");
+    console.warn("[rates-cals] Ignoring invalid KRA overrides; using the shipped JSON values.");
     return base;
   }
 

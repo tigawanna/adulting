@@ -34,8 +34,8 @@ import { applyTheme, loadTheme, saveTheme, type Theme } from "./theme";
 type Accessor<T> = () => T;
 export type RateStatus = "loading" | "error" | "idle" | "shared" | "bundled";
 
-const PINNED_KEY = "calcpayekenya:pinned";
-const DISCLAIMER_KEY = "calcpayekenya:disclaimer-dismissed";
+const PINNED_KEY = "rates-cals:pinned";
+const DISCLAIMER_KEY = "rates-cals:disclaimer-dismissed";
 const RATES_TIMEOUT_MS = 5_000;
 
 interface CalculatorValue {

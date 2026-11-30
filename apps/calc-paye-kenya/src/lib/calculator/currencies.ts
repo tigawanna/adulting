@@ -70,7 +70,7 @@ export function convert(amount: number, from: string, to: string, rates: Record<
 }
 
 export function formatMoney(amount: number, currency: string, maximumFractionDigits?: number): string {
-  if (!Number.isFinite(amount)) return "—";
+  if (!Number.isFinite(amount)) return "-";
   const digits = maximumFractionDigits ?? (Math.abs(amount) >= 1000 ? 0 : 2);
   try {
     return new Intl.NumberFormat("en-US", {
@@ -85,6 +85,6 @@ export function formatMoney(amount: number, currency: string, maximumFractionDig
 }
 
 export function formatPercent(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "-";
   return new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 2 }).format(value);
 }

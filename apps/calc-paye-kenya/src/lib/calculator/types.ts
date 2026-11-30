@@ -21,7 +21,7 @@ export interface ControlsState {
   amount: number;
   inputCurrency: string;
   period: Period;
-  /** Canonical hours figure — hours per week is derived from this and weeks per month. */
+  /** Canonical hours figure. Hours per week is derived from this and weeks per month. */
   hoursPerMonth: number;
   weeksPerMonth: number;
   employment: EmploymentMode;

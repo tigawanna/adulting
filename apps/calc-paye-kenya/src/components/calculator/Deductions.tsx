@@ -10,10 +10,10 @@ const ROWS = [
 ] as const;
 
 const PAYE_RATES = KRA_CONFIG.paye.bands.map((band) => band.rate);
-const PAYE_HINT = `${formatPercent(PAYE_RATES[0] ?? 0)}–${formatPercent(PAYE_RATES.at(-1) ?? 0)} on taxable pay, less the ${new Intl.NumberFormat("en-US", { style: "currency", currency: "KES", maximumFractionDigits: 0 }).format(KRA_CONFIG.paye.personalReliefAnnual / 12)} monthly personal relief.`;
+const PAYE_HINT = `${formatPercent(PAYE_RATES[0] ?? 0)} to ${formatPercent(PAYE_RATES.at(-1) ?? 0)} on taxable pay, less the ${new Intl.NumberFormat("en-US", { style: "currency", currency: "KES", maximumFractionDigits: 0 }).format(KRA_CONFIG.paye.personalReliefAnnual / 12)} monthly personal relief.`;
 
 const HINTS = {
-  nssf: `${formatPercent(KRA_CONFIG.nssf.employeeRate)} of pensionable pay up to ${KRA_CONFIG.nssf.upperEarningsLimit.toLocaleString("en-US")} KES — Tier I ${KRA_CONFIG.nssf.lowerEarningsLimit.toLocaleString("en-US")}, Tier II above it.`,
+  nssf: `${formatPercent(KRA_CONFIG.nssf.employeeRate)} of pensionable pay up to ${KRA_CONFIG.nssf.upperEarningsLimit.toLocaleString("en-US")} KES. Tier I up to ${KRA_CONFIG.nssf.lowerEarningsLimit.toLocaleString("en-US")}, Tier II above it.`,
   shif: `${formatPercent(KRA_CONFIG.shif.rate)} of gross pay, minimum ${KRA_CONFIG.shif.minimum} KES. Replaced NHIF.`,
   ahl: `${formatPercent(KRA_CONFIG.ahl.employeeRate)} of gross pay. Your employer adds another ${formatPercent(KRA_CONFIG.ahl.employerRate)}.`,
 } as const;

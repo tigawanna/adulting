@@ -30,7 +30,7 @@ function envJson(value: string | undefined): unknown {
   try {
     return JSON.parse(value);
   } catch {
-    console.warn("[calcpayekenya] Ignoring invalid KRA JSON in the environment.");
+    console.warn("[rates-cals] Ignoring invalid KRA JSON in the environment.");
     return undefined;
   }
 }

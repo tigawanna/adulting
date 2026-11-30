@@ -16,7 +16,7 @@ export function DisclaimerBanner() {
         <div class="min-w-0 flex-1">
           <p class="text-[11px] leading-relaxed text-muted-foreground">
             <span class="font-medium text-foreground">
-              Independent estimate — not an official KRA tool.
+              Independent estimate. Not an official KRA tool.
             </span>{" "}
             Not for filing, remittance or official use. Rates may have drifted and may not match
             your payslip.

@@ -16,7 +16,7 @@ const MODES: readonly { value: EmploymentMode; label: string; icon: "briefcase" 
 
 const MODE_COPY: Record<EmploymentMode, string> = {
   salaried: "Your employer withholds PAYE, NSSF, SHIF and the housing levy.",
-  contractor: "You invoice gross — set aside tax and statutory contributions yourself.",
+  contractor: "You invoice gross. Set aside tax and statutory contributions yourself.",
 };
 
 export function EmploymentSwitch() {

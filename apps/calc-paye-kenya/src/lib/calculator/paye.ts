@@ -1,7 +1,7 @@
 import { KRA_CONFIG, type PayeConfig } from "./kra";
 
 /**
- * Kenya PAYE individual income tax — bands and relief come from `kra-rates.json`.
+ * Kenya PAYE individual income tax. Bands and relief come from `kra-rates.json`.
  * Figures are annual and in Kenyan shillings (KES).
  */
 export interface KraBand {

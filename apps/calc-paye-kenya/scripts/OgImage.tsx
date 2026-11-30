@@ -8,7 +8,7 @@ export interface OgImageProps {
 }
 
 /** 1200x630 OG card, rendered to PNG with Takumi by scripts/og.tsx. */
-export function OgImage({ title, description, siteLabel = "calc paye kenya", iconDataUrl }: OgImageProps) {
+export function OgImage({ title, description, siteLabel = "rates-cals", iconDataUrl }: OgImageProps) {
   return (
     <div
       style={{
@@ -90,7 +90,7 @@ export function OgImage({ title, description, siteLabel = "calc paye kenya", ico
           color: "#cbd4c8",
         }}>
         <span>Kenyan statutory deductions, made clear</span>
-        <span>Calc Paye Kenya</span>
+        <span>rates-cals</span>
       </div>
     </div>
   );

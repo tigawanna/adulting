@@ -43,7 +43,9 @@ Calendar: `apps/calendar/dist/client` plus a Netlify function for `/_server`
 (see `apps/calendar/netlify.toml`). Set `DATABASE_URL` and
 `DATABASE_AUTH_TOKEN` on the site.
 
-Calculator: `apps/calc-paye-kenya/dist/client` (`apps/calc-paye-kenya/netlify.toml`).
+Calculator (rates-cals): `apps/calc-paye-kenya/dist/client`, published to GitHub Pages
+at `https://tigawanna.github.io/adulting/` by `.github/workflows/deploy-pages.yml`
+on pushes to `master`. The Vite base path is `/adulting/`.
 
 ## Other commands
 

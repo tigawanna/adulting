@@ -35,7 +35,7 @@ export function Disclaimer() {
             <h2 class="text-sm font-medium">Not an official tool</h2>
           </div>
           <p class="mt-3 max-w-prose text-xs leading-relaxed text-muted-foreground">
-            Calc Paye Kenya is an independent estimate. It is not affiliated with, endorsed by or connected to KRA, NSSF
+            rates-cals is an independent estimate. It is not affiliated with, endorsed by or connected to KRA, NSSF
             or SHA, and it is not meant for official use, filing or remittance.
           </p>
           <p class="mt-2 max-w-prose text-xs leading-relaxed text-muted-foreground">

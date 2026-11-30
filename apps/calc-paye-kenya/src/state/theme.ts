@@ -3,7 +3,7 @@ import { readStored, writeStored } from "./persistence";
 
 export type Theme = "light" | "dark";
 
-const THEME_KEY = "calcpayekenya:theme";
+const THEME_KEY = "rates-cals:theme";
 const THEME_COLOR: Record<Theme, string> = { light: "#fbfbf9", dark: "#0b0d0c" };
 
 export function loadTheme(): Theme {

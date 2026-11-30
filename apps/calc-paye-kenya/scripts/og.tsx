@@ -16,9 +16,9 @@ const fonts = await googleFonts([{ name: "Inter", weight: [400, 600, 700] }]);
 
 const buf = await render(
   <OgImage
-    title="Calc Paye Kenya"
+    title="rates-cals"
     description="Convert any hourly rate across currencies and see Kenyan PAYE, NSSF, SHIF and housing levy deductions."
-    siteLabel="calc paye kenya"
+    siteLabel="rates-cals"
     iconDataUrl={iconDataUrl}
   />,
   { width: 1200, height: 630, fonts },

@@ -1,12 +1,12 @@
-# Calc Paye Kenya
+# rates-cals
 
-A calculator for what your hourly rate actually means in Kenya: take-home pay, PAYE, NSSF, SHIF and the housing levy — in your currency, across periods, with a link you can share.
+A calculator for what your hourly rate actually means in Kenya: take-home pay, PAYE, NSSF, SHIF and the housing levy, in your currency, across periods, with a link you can share.
 
 The site is a static Solid 2 app. It prerenders to HTML, then hydrates in the browser and fetches live exchange rates.
 
 ## Why
 
-Hourly and contract rates are hard to compare with a Kenyan payslip. This tool starts from one number — an amount, a currency and how often you earn it — and shows the same result per hour, week, month and year, plus the deductions behind it. It also works backwards: type a gross salary or a take-home target and the rate updates everywhere.
+Hourly and contract rates are hard to compare with a Kenyan payslip. This tool starts from one number (an amount, a currency and how often you earn it) and shows the same result per hour, week, month and year, plus the deductions behind it. It also works backwards: type a gross salary or a take-home target and the rate updates everywhere.
 
 It is an independent estimate, not an official KRA tool. The [disclaimer](src/components/calculator/Disclaimer.tsx) links the KRA and statutory sources used to build the model.
 
@@ -56,20 +56,28 @@ Defaults are omitted from the URL, so a fresh visit stays clean.
 pnpm --filter calc-paye-kenya dev          # http://localhost:3060
 pnpm --filter calc-paye-kenya test
 pnpm --filter calc-paye-kenya check-types
-pnpm --filter calc-paye-kenya build        # prerenders / into dist/client
+pnpm --filter calc-paye-kenya build        # prerenders /adulting/ into dist/client
 pnpm --filter calc-paye-kenya preview
 ```
 
-## Deploy (Netlify)
+## Deploy (GitHub Pages)
 
-The site files land in `apps/calc-paye-kenya/dist/client`. Netlify's build cwd is the **repo root**, so `publish` in `netlify.toml` is that full path (not `dist/client`).
+The site is published from `apps/calc-paye-kenya/dist/client` to the project Pages site at
+**https://tigawanna.github.io/adulting/**. The Vite `base` is `/adulting/`, so assets and
+absolute URLs in the prerendered HTML are already prefixed for that path.
+
+Deployment runs automatically on pushes to `master` via
+`.github/workflows/deploy-pages.yml` (build with pnpm, upload `dist/client`, then
+`actions/deploy-pages`). The workflow needs `pages: write` and `id-token: write`
+permissions; GitHub Pages must be set to "GitHub Actions" as the source in the
+repository settings.
+
+To preview the exact production build locally:
 
 ```bash
 pnpm --filter calc-paye-kenya build
-netlify deploy --filter calc-paye-kenya --prod --dir=apps/calc-paye-kenya/dist/client
+pnpm --filter calc-paye-kenya preview   # http://localhost:3060/adulting/
 ```
-
-No Nitro or Netlify adapter is required.
 
 ## Assets
 

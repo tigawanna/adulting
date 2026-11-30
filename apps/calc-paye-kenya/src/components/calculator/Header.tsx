@@ -32,7 +32,7 @@ export function Header() {
       <div>
         <div class="flex flex-col items-start gap-1 sm:flex-row sm:items-baseline sm:gap-3">
           <h1 class="text-lg font-medium tracking-tight">
-            calc paye kenya<span class="text-primary">.</span>
+            rates-cals<span class="text-primary">.</span>
           </h1>
           <span class="text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
             rate · currency · tax
